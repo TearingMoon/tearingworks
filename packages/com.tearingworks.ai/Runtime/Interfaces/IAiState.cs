@@ -1,4 +1,4 @@
-namespace Tearingworks.AI.Interfaces.IAiState
+namespace Tearingworks.AI.Interfaces
 {
     public interface IAiState
     {

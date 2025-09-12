@@ -1,5 +1,6 @@
 namespace Tearingworks.AI.Classes
 {
+    using Tearingworks.AI.Interfaces;
     public class AiState : IAiState
     {
         public void Enter()
