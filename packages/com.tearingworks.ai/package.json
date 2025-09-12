@@ -1,14 +1,14 @@
 {
   "name": "com.tearingworks.ai",
   "displayName": "TearingWorks AI",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "unity": "6000.2",
   "description": "AI components built on top of tearingWorks Core.",
   "author": {
     "name": "Tearing"
   },
   "dependencies": {
-    "com.tearingworks.core": "0.2.0"
+    "com.tearingworks.core": "0.3.0"
   },
   "files": [
     "package.json",

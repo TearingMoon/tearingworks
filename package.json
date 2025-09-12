@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "cs": "changeset",
-    "release": "bash ./scripts/release.sh"
+    "release": "node scripts/release.cjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.8"
