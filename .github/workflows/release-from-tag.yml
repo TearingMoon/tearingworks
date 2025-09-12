@@ -46,28 +46,17 @@ jobs:
           DIR="${{ steps.locate.outputs.dir }}"
           VER="${{ steps.parse.outputs.ver }}"
           FILE="$DIR/CHANGELOG.md"
-          if [ ! -f "$FILE" ]; then
-            echo "body=No CHANGELOG.md found." >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          # Extrae la sección que empieza por "## <versión>" hasta la siguiente "## "
           BODY=$(awk -v ver="## $VER" '
             $0==ver {flag=1; print; next}
             /^## / && flag {exit}
             flag {print}
           ' "$FILE")
-          # Fallback si no encontró sección exacta
-          if [ -z "$BODY" ]; then BODY="Release $VER for $(basename "$DIR")"; fi
-          BODY_ESCAPED="${BODY//'%'/'%25'}"
-          BODY_ESCAPED="${BODY_ESCAPED//$'\n'/'%0A'}"
-          BODY_ESCAPED="${BODY_ESCAPED//$'\r'/'%0D'}"
-          echo "body=$BODY_ESCAPED" >> $GITHUB_OUTPUT
+          if [ -z "$BODY" ]; then BODY="Release $VER"; fi
+          echo "$BODY" > body.md
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }} # título = tag
-          body: ${{ steps.changelog.outputs.body }}
-          draft: false
-          prerelease: false
+          name: ${{ github.ref_name }}
+          body_path: body.md
