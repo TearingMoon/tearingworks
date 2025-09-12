@@ -1,11 +1,15 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@2.3.1/schema.json",
-  "changelog": ["@changesets/changelog-git", { "repo": "tearing/tearingworks" }],
+  "changelog": [
+    "@changesets/changelog-git",
+    { "repo": "tearing/tearingworks" }
+  ],
   "commit": false,
   "fixed": [],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [],
+  "packages": ["packages/*"]
 }

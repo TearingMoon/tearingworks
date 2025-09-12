@@ -1,10 +1,12 @@
 {
   "name": "com.tearingworks.core",
   "displayName": "TearingWorks Core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "unity": "6000.2",
   "description": "Core utilities and abstractions for tearingWorks modules.",
-  "author": { "name": "Tearing" },
+  "author": {
+    "name": "Tearing"
+  },
   "files": [
     "package.json",
     "README.md",
