@@ -1,0 +1,73 @@
+name: Release (per-package tag)
+
+on:
+  push:
+    tags:
+      - "com.tearingworks.*@*" # tags tipo com.tearingworks.core@0.2.0
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # para crear la GitHub Release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Parse tag → package name & version
+        id: parse
+        run: |
+          TAG="${GITHUB_REF_NAME}" # ej: com.tearingworks.core@0.2.0
+          PKG="${TAG%@*}"          # com.tearingworks.core
+          VER="${TAG#*@}"          # 0.2.0
+          echo "pkg=$PKG" >> $GITHUB_OUTPUT
+          echo "ver=$VER" >> $GITHUB_OUTPUT
+
+      - name: Locate package folder
+        id: locate
+        run: |
+          PKG="${{ steps.parse.outputs.pkg }}"
+          # Busca carpeta en /packages que tenga ese name en package.json
+          DIR=$(jq -r --arg n "$PKG" \
+            'paths | map(tostring) | join("/")' \
+            < /dev/null 2>/dev/null || true)
+          # Método robusto: grepear en todos los package.json
+          DIR=$(grep -RIl "\"name\" *: *\"$PKG\"" packages | xargs -r dirname | head -n1)
+          if [ -z "$DIR" ]; then
+            echo "Package $PKG not found"; exit 1
+          fi
+          echo "dir=$DIR" >> $GITHUB_OUTPUT
+
+      - name: Extract latest CHANGELOG section
+        id: changelog
+        run: |
+          DIR="${{ steps.locate.outputs.dir }}"
+          VER="${{ steps.parse.outputs.ver }}"
+          FILE="$DIR/CHANGELOG.md"
+          if [ ! -f "$FILE" ]; then
+            echo "body=No CHANGELOG.md found." >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          # Extrae la sección que empieza por "## <versión>" hasta la siguiente "## "
+          BODY=$(awk -v ver="## $VER" '
+            $0==ver {flag=1; print; next}
+            /^## / && flag {exit}
+            flag {print}
+          ' "$FILE")
+          # Fallback si no encontró sección exacta
+          if [ -z "$BODY" ]; then BODY="Release $VER for $(basename "$DIR")"; fi
+          BODY_ESCAPED="${BODY//'%'/'%25'}"
+          BODY_ESCAPED="${BODY_ESCAPED//$'\n'/'%0A'}"
+          BODY_ESCAPED="${BODY_ESCAPED//$'\r'/'%0D'}"
+          echo "body=$BODY_ESCAPED" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }} # título = tag
+          body: ${{ steps.changelog.outputs.body }}
+          draft: false
+          prerelease: false
