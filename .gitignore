@@ -1,0 +1,15 @@
+# Unity junk
+[Ll]ibrary/
+[Tt]emp/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+obj/
+*.csproj
+*.sln
+*.user
+*.unityproj
+
+# Node
+node_modules/

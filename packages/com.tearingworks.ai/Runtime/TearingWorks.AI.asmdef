@@ -1,0 +1,5 @@
+{
+  "name": "TearingWorks.AI",
+  "references": ["TearingWorks.Core"],
+  "autoReferenced": true
+}

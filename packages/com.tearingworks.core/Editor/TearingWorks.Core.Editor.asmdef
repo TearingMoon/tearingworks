@@ -1,0 +1,5 @@
+{
+  "name": "TearingWorks.Core.Editor",
+  "references": [ "TearingWorks.Core" ],
+  "includePlatforms": [ "Editor" ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tearingworks-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "publish-packages": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.8"
+  }
+}
