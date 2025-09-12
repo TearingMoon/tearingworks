@@ -1,5 +1,11 @@
 # com.tearingworks.core
 
+## 0.3.1
+
+### Patch Changes
+
+- Fixed release
+
 ## 0.3.0
 
 ### Minor Changes
