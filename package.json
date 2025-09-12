@@ -6,9 +6,8 @@
     "packages/*"
   ],
   "scripts": {
-    "changeset": "changeset",
-    "version-packages": "changeset version",
-    "publish-packages": "changeset publish"
+    "cs": "changeset",
+    "release": "bash ./scripts/release.sh"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.8"
