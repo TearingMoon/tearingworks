@@ -44,3 +44,23 @@ Edit your Unity project's `Packages/manifest.json`:
   }
 }
 ```
+
+### 2. (Developers) Prepare Sandbox Unity Project
+Generate a currently supported version of unity project, preferably on the same folder this monorepo is.
+> refer to `root/packages/com.tearingworks.xxx/package.json` to see current supported Unity version of the desired package
+
+Your schema should look like this:
+```console
+TearingworksDevEnv
+├─Sandbox (Your unity project)
+├─tearingworks (This monorepo)
+└─Workspace (If you use Vs code)
+```
+
+If your having trouble with Omnisharp inside Unity go to: 
+```console
+Unity -> Edit -> Preferences -> External Tools -> Generate .csproj files for:
+```
+select Embedded packages, local packages and registry packages
+
+then click "Regenerate project files" and reload your IDE.
